@@ -29,16 +29,49 @@ public interface MusicbrainzWs2CollectionClient {
      */
     enum CollectionEntity {
 
+        /**
+         * The {@code areas}, i.e. {@code /ws/2/collection/{mbid}/areas}.
+         */
         AREAS("areas"),
+        /**
+         * The {@code artists}, i.e. {@code /ws/2/collection/{mbid}/artists}.
+         */
         ARTISTS("artists"),
+        /**
+         * The {@code events}, i.e. {@code /ws/2/collection/{mbid}/events}.
+         */
         EVENTS("events"),
+        /**
+         * The {@code instruments}, i.e. {@code /ws/2/collection/{mbid}/instruments}.
+         */
         INSTRUMENTS("instruments"),
+        /**
+         * The {@code labels}, i.e. {@code /ws/2/collection/{mbid}/labels}.
+         */
         LABELS("labels"),
+        /**
+         * The {@code places}, i.e. {@code /ws/2/collection/{mbid}/places}.
+         */
         PLACES("places"),
+        /**
+         * The {@code recordings}, i.e. {@code /ws/2/collection/{mbid}/recordings}.
+         */
         RECORDINGS("recordings"),
+        /**
+         * The {@code releases}, i.e. {@code /ws/2/collection/{mbid}/releases}.
+         */
         RELEASES("releases"),
+        /**
+         * The {@code release-groups}, i.e. {@code /ws/2/collection/{mbid}/release-groups}.
+         */
         RELEASE_GROUPS("release-groups"),
+        /**
+         * The {@code series}, i.e. {@code /ws/2/collection/{mbid}/series}.
+         */
         SERIES("series"),
+        /**
+         * The {@code works}, i.e. {@code /ws/2/collection/{mbid}/works}.
+         */
         WORKS("works");
 
         CollectionEntity(final String path) {
@@ -62,14 +95,41 @@ public interface MusicbrainzWs2CollectionClient {
      */
     enum CollectionsBy {
 
+        /**
+         * Collections containing the {@code area}, i.e. {@code /ws/2/collection?area={mbid}}.
+         */
         AREA("area"),
+        /**
+         * Collections containing the {@code artist}, i.e. {@code /ws/2/collection?artist={mbid}}.
+         */
         ARTIST("artist"),
+        /**
+         * Collections containing the {@code event}, i.e. {@code /ws/2/collection?event={mbid}}.
+         */
         EVENT("event"),
+        /**
+         * Collections containing the {@code label}, i.e. {@code /ws/2/collection?label={mbid}}.
+         */
         LABEL("label"),
+        /**
+         * Collections containing the {@code place}, i.e. {@code /ws/2/collection?place={mbid}}.
+         */
         PLACE("place"),
+        /**
+         * Collections containing the {@code recording}, i.e. {@code /ws/2/collection?recording={mbid}}.
+         */
         RECORDING("recording"),
+        /**
+         * Collections containing the {@code release}, i.e. {@code /ws/2/collection?release={mbid}}.
+         */
         RELEASE("release"),
+        /**
+         * Collections containing the {@code release-group}, i.e. {@code /ws/2/collection?release-group={mbid}}.
+         */
         RELEASE_GROUP("release-group"),
+        /**
+         * Collections containing the {@code work}, i.e. {@code /ws/2/collection?work={mbid}}.
+         */
         WORK("work");
 
         CollectionsBy(final String parameter) {

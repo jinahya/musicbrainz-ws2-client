@@ -63,9 +63,18 @@ public class MusicbrainzWs2ResponseException extends IOException {
         return statusCode == 503;
     }
 
+    /**
+     * The status code of the response.
+     */
     private final int statusCode;
 
+    /**
+     * The {@code Content-Type} of the response; may be {@code null}.
+     */
     private final String contentType;
 
+    /**
+     * The body of the response, as text; may be {@code null}.
+     */
     private final String body;
 }

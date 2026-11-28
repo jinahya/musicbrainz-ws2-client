@@ -68,56 +68,158 @@ public interface MusicbrainzWs2ReactiveBrowseClient {
         return browse(by, mbid, includes, null, paging);
     }
 
+    /**
+     * Browses the areas linked to the specified entity.
+     *
+     * @param by       the entity the browsed entities are linked to.
+     * @param mbid     the MBID of the linked entity.
+     * @param includes the {@code inc} values; may be {@code null} or empty.
+     * @param paging   the limit and offset; {@code null} for the server's defaults.
+     * @return a publisher of the list of areas, with the total {@code count} and the {@code offset}.
+     * @see #browse(BrowseBy, UUID, Collection, MusicbrainzWs2ReleaseFilter, MusicbrainzWs2Paging)
+     */
     default Publisher<AreaList> browseAreas(final AreaBy by, final UUID mbid,
                                  final Collection<MusicbrainzWs2Include> includes, final MusicbrainzWs2Paging paging) {
         return MusicbrainzWs2Publishers.map(browse(by, mbid, includes, paging), Metadata::getAreaList);
     }
 
+    /**
+     * Browses the artists linked to the specified entity.
+     *
+     * @param by       the entity the browsed entities are linked to.
+     * @param mbid     the MBID of the linked entity.
+     * @param includes the {@code inc} values; may be {@code null} or empty.
+     * @param paging   the limit and offset; {@code null} for the server's defaults.
+     * @return a publisher of the list of artists, with the total {@code count} and the {@code offset}.
+     * @see #browse(BrowseBy, UUID, Collection, MusicbrainzWs2ReleaseFilter, MusicbrainzWs2Paging)
+     */
     default Publisher<ArtistList> browseArtists(final ArtistBy by, final UUID mbid,
                                      final Collection<MusicbrainzWs2Include> includes,
                                      final MusicbrainzWs2Paging paging) {
         return MusicbrainzWs2Publishers.map(browse(by, mbid, includes, paging), Metadata::getArtistList);
     }
 
+    /**
+     * Browses the events linked to the specified entity.
+     *
+     * @param by       the entity the browsed entities are linked to.
+     * @param mbid     the MBID of the linked entity.
+     * @param includes the {@code inc} values; may be {@code null} or empty.
+     * @param paging   the limit and offset; {@code null} for the server's defaults.
+     * @return a publisher of the list of events, with the total {@code count} and the {@code offset}.
+     * @see #browse(BrowseBy, UUID, Collection, MusicbrainzWs2ReleaseFilter, MusicbrainzWs2Paging)
+     */
     default Publisher<EventList> browseEvents(final EventBy by, final UUID mbid,
                                    final Collection<MusicbrainzWs2Include> includes, final MusicbrainzWs2Paging paging) {
         return MusicbrainzWs2Publishers.map(browse(by, mbid, includes, paging), Metadata::getEventList);
     }
 
+    /**
+     * Browses the instruments linked to the specified entity.
+     *
+     * @param by       the entity the browsed entities are linked to.
+     * @param mbid     the MBID of the linked entity.
+     * @param includes the {@code inc} values; may be {@code null} or empty.
+     * @param paging   the limit and offset; {@code null} for the server's defaults.
+     * @return a publisher of the list of instruments, with the total {@code count} and the {@code offset}.
+     * @see #browse(BrowseBy, UUID, Collection, MusicbrainzWs2ReleaseFilter, MusicbrainzWs2Paging)
+     */
     default Publisher<InstrumentList> browseInstruments(final InstrumentBy by, final UUID mbid,
                                              final Collection<MusicbrainzWs2Include> includes,
                                              final MusicbrainzWs2Paging paging) {
         return MusicbrainzWs2Publishers.map(browse(by, mbid, includes, paging), Metadata::getInstrumentList);
     }
 
+    /**
+     * Browses the labels linked to the specified entity.
+     *
+     * @param by       the entity the browsed entities are linked to.
+     * @param mbid     the MBID of the linked entity.
+     * @param includes the {@code inc} values; may be {@code null} or empty.
+     * @param paging   the limit and offset; {@code null} for the server's defaults.
+     * @return a publisher of the list of labels, with the total {@code count} and the {@code offset}.
+     * @see #browse(BrowseBy, UUID, Collection, MusicbrainzWs2ReleaseFilter, MusicbrainzWs2Paging)
+     */
     default Publisher<LabelList> browseLabels(final LabelBy by, final UUID mbid,
                                    final Collection<MusicbrainzWs2Include> includes, final MusicbrainzWs2Paging paging) {
         return MusicbrainzWs2Publishers.map(browse(by, mbid, includes, paging), Metadata::getLabelList);
     }
 
+    /**
+     * Browses the places linked to the specified entity.
+     *
+     * @param by       the entity the browsed entities are linked to.
+     * @param mbid     the MBID of the linked entity.
+     * @param includes the {@code inc} values; may be {@code null} or empty.
+     * @param paging   the limit and offset; {@code null} for the server's defaults.
+     * @return a publisher of the list of places, with the total {@code count} and the {@code offset}.
+     * @see #browse(BrowseBy, UUID, Collection, MusicbrainzWs2ReleaseFilter, MusicbrainzWs2Paging)
+     */
     default Publisher<PlaceList> browsePlaces(final PlaceBy by, final UUID mbid,
                                    final Collection<MusicbrainzWs2Include> includes, final MusicbrainzWs2Paging paging) {
         return MusicbrainzWs2Publishers.map(browse(by, mbid, includes, paging), Metadata::getPlaceList);
     }
 
+    /**
+     * Browses the recordings linked to the specified entity.
+     *
+     * @param by       the entity the browsed entities are linked to.
+     * @param mbid     the MBID of the linked entity.
+     * @param includes the {@code inc} values; may be {@code null} or empty.
+     * @param paging   the limit and offset; {@code null} for the server's defaults.
+     * @return a publisher of the list of recordings, with the total {@code count} and the {@code offset}.
+     * @see #browse(BrowseBy, UUID, Collection, MusicbrainzWs2ReleaseFilter, MusicbrainzWs2Paging)
+     */
     default Publisher<RecordingList> browseRecordings(final RecordingBy by, final UUID mbid,
                                            final Collection<MusicbrainzWs2Include> includes,
                                            final MusicbrainzWs2Paging paging) {
         return MusicbrainzWs2Publishers.map(browse(by, mbid, includes, paging), Metadata::getRecordingList);
     }
 
+    /**
+     * Browses the releases linked to the specified entity.
+     *
+     * @param by       the entity the browsed entities are linked to.
+     * @param mbid     the MBID of the linked entity.
+     * @param includes the {@code inc} values; may be {@code null} or empty.
+     * @param paging   the limit and offset; {@code null} for the server's defaults.
+     * @return a publisher of the list of releases, with the total {@code count} and the {@code offset}.
+     * @see #browse(BrowseBy, UUID, Collection, MusicbrainzWs2ReleaseFilter, MusicbrainzWs2Paging)
+     */
     default Publisher<ReleaseList> browseReleases(final ReleaseBy by, final UUID mbid,
                                        final Collection<MusicbrainzWs2Include> includes,
                                        final MusicbrainzWs2Paging paging) {
         return MusicbrainzWs2Publishers.map(browse(by, mbid, includes, paging), Metadata::getReleaseList);
     }
 
+    /**
+     * Browses the releases linked to the specified entity.
+     *
+     * @param by       the entity the browsed entities are linked to.
+     * @param mbid     the MBID of the linked entity.
+     * @param includes the {@code inc} values; may be {@code null} or empty.
+     * @param filter   the filter of releases or release groups; may be {@code null}.
+     * @param paging   the limit and offset; {@code null} for the server's defaults.
+     * @return a publisher of the list of releases, with the total {@code count} and the {@code offset}.
+     * @see #browse(BrowseBy, UUID, Collection, MusicbrainzWs2ReleaseFilter, MusicbrainzWs2Paging)
+     */
     default Publisher<ReleaseList> browseReleases(final ReleaseBy by, final UUID mbid,
                                        final Collection<MusicbrainzWs2Include> includes,
                                        final MusicbrainzWs2ReleaseFilter filter, final MusicbrainzWs2Paging paging) {
         return MusicbrainzWs2Publishers.map(browse(by, mbid, includes, filter, paging), Metadata::getReleaseList);
     }
 
+    /**
+     * Browses the release groups linked to the specified entity.
+     *
+     * @param by       the entity the browsed entities are linked to.
+     * @param mbid     the MBID of the linked entity.
+     * @param includes the {@code inc} values; may be {@code null} or empty.
+     * @param filter   the filter of releases or release groups; may be {@code null}.
+     * @param paging   the limit and offset; {@code null} for the server's defaults.
+     * @return a publisher of the list of release groups, with the total {@code count} and the {@code offset}.
+     * @see #browse(BrowseBy, UUID, Collection, MusicbrainzWs2ReleaseFilter, MusicbrainzWs2Paging)
+     */
     default Publisher<ReleaseGroupList> browseReleaseGroups(final ReleaseGroupBy by, final UUID mbid,
                                                  final Collection<MusicbrainzWs2Include> includes,
                                                  final MusicbrainzWs2ReleaseFilter filter,
@@ -125,17 +227,47 @@ public interface MusicbrainzWs2ReactiveBrowseClient {
         return MusicbrainzWs2Publishers.map(browse(by, mbid, includes, filter, paging), Metadata::getReleaseGroupList);
     }
 
+    /**
+     * Browses the release groups linked to the specified entity.
+     *
+     * @param by       the entity the browsed entities are linked to.
+     * @param mbid     the MBID of the linked entity.
+     * @param includes the {@code inc} values; may be {@code null} or empty.
+     * @param paging   the limit and offset; {@code null} for the server's defaults.
+     * @return a publisher of the list of release groups, with the total {@code count} and the {@code offset}.
+     * @see #browse(BrowseBy, UUID, Collection, MusicbrainzWs2ReleaseFilter, MusicbrainzWs2Paging)
+     */
     default Publisher<ReleaseGroupList> browseReleaseGroups(final ReleaseGroupBy by, final UUID mbid,
                                                  final Collection<MusicbrainzWs2Include> includes,
                                                  final MusicbrainzWs2Paging paging) {
         return MusicbrainzWs2Publishers.map(browse(by, mbid, includes, paging), Metadata::getReleaseGroupList);
     }
 
+    /**
+     * Browses the series linked to the specified entity.
+     *
+     * @param by       the entity the browsed entities are linked to.
+     * @param mbid     the MBID of the linked entity.
+     * @param includes the {@code inc} values; may be {@code null} or empty.
+     * @param paging   the limit and offset; {@code null} for the server's defaults.
+     * @return a publisher of the list of series, with the total {@code count} and the {@code offset}.
+     * @see #browse(BrowseBy, UUID, Collection, MusicbrainzWs2ReleaseFilter, MusicbrainzWs2Paging)
+     */
     default Publisher<SeriesList> browseSeries(final SeriesBy by, final UUID mbid,
                                     final Collection<MusicbrainzWs2Include> includes, final MusicbrainzWs2Paging paging) {
         return MusicbrainzWs2Publishers.map(browse(by, mbid, includes, paging), Metadata::getSeriesList);
     }
 
+    /**
+     * Browses the works linked to the specified entity.
+     *
+     * @param by       the entity the browsed entities are linked to.
+     * @param mbid     the MBID of the linked entity.
+     * @param includes the {@code inc} values; may be {@code null} or empty.
+     * @param paging   the limit and offset; {@code null} for the server's defaults.
+     * @return a publisher of the list of works, with the total {@code count} and the {@code offset}.
+     * @see #browse(BrowseBy, UUID, Collection, MusicbrainzWs2ReleaseFilter, MusicbrainzWs2Paging)
+     */
     default Publisher<WorkList> browseWorks(final WorkBy by, final UUID mbid,
                                  final Collection<MusicbrainzWs2Include> includes, final MusicbrainzWs2Paging paging) {
         return MusicbrainzWs2Publishers.map(browse(by, mbid, includes, paging), Metadata::getWorkList);

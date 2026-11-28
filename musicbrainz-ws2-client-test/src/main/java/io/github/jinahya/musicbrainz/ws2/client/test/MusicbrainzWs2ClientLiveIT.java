@@ -24,6 +24,13 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  */
 public abstract class MusicbrainzWs2ClientLiveIT {
 
+    /**
+     * Creates a new instance; for subclasses.
+     */
+    protected MusicbrainzWs2ClientLiveIT() {
+        super();
+    }
+
     // -----------------------------------------------------------------------------------------------------------------
 
     /**

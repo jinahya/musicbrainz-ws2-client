@@ -10,11 +10,29 @@ import java.util.Objects;
  */
 public enum MusicbrainzWs2ReleaseStatus {
 
+    /**
+     * {@code status=official}; Released officially by the artist or label.
+     */
     OFFICIAL("official"),
+    /**
+     * {@code status=promotion}; Released for promotion, e.g. to radio.
+     */
     PROMOTION("promotion"),
+    /**
+     * {@code status=bootleg}; Released unofficially.
+     */
     BOOTLEG("bootleg"),
+    /**
+     * {@code status=pseudo-release}; An alternate version, e.g. a translation or transliteration of track listings.
+     */
     PSEUDO_RELEASE("pseudo-release"),
+    /**
+     * {@code status=withdrawn}; Released, then withdrawn by the artist or label.
+     */
     WITHDRAWN("withdrawn"),
+    /**
+     * {@code status=cancelled}; Planned, but never released.
+     */
     CANCELLED("cancelled");
 
     MusicbrainzWs2ReleaseStatus(final String value) {

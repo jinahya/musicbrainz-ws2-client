@@ -46,6 +46,7 @@ public interface MusicbrainzWs2ReactiveSubmissionClient {
      * @param collection the MBID of the collection; owned by the authenticated editor.
      * @param entity     the type of the entities, which must be the type of the collection.
      * @param mbids      the MBIDs of the entities.
+     * @return a publisher which completes, without items, when the request succeeds.
      */
     Publisher<Void> addToCollection(UUID collection, CollectionEntity entity, Collection<UUID> mbids);
 
@@ -57,6 +58,7 @@ public interface MusicbrainzWs2ReactiveSubmissionClient {
      * @param collection the MBID of the collection; owned by the authenticated editor.
      * @param entity     the type of the entities.
      * @param mbids      the MBIDs of the entities.
+     * @return a publisher which completes, without items, when the request succeeds.
      */
     Publisher<Void> removeFromCollection(UUID collection, CollectionEntity entity, Collection<UUID> mbids);
 }

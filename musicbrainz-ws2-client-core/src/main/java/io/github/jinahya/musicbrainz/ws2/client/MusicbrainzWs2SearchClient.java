@@ -32,20 +32,65 @@ public interface MusicbrainzWs2SearchClient {
      */
     enum SearchResource {
 
+        /**
+         * The {@code annotation} resource, i.e. {@code /ws/2/annotation?query=...}.
+         */
         ANNOTATION("annotation"),
+        /**
+         * The {@code area} resource, i.e. {@code /ws/2/area?query=...}.
+         */
         AREA("area"),
+        /**
+         * The {@code artist} resource, i.e. {@code /ws/2/artist?query=...}.
+         */
         ARTIST("artist"),
+        /**
+         * The {@code cdstub} resource, i.e. {@code /ws/2/cdstub?query=...}.
+         */
         CDSTUB("cdstub"),
+        /**
+         * The {@code event} resource, i.e. {@code /ws/2/event?query=...}.
+         */
         EVENT("event"),
+        /**
+         * The {@code instrument} resource, i.e. {@code /ws/2/instrument?query=...}.
+         */
         INSTRUMENT("instrument"),
+        /**
+         * The {@code label} resource, i.e. {@code /ws/2/label?query=...}.
+         */
         LABEL("label"),
+        /**
+         * The {@code place} resource, i.e. {@code /ws/2/place?query=...}.
+         */
         PLACE("place"),
+        /**
+         * The {@code recording} resource, i.e. {@code /ws/2/recording?query=...}.
+         */
         RECORDING("recording"),
+        /**
+         * The {@code release} resource, i.e. {@code /ws/2/release?query=...}.
+         */
         RELEASE("release"),
+        /**
+         * The {@code release-group} resource, i.e. {@code /ws/2/release-group?query=...}.
+         */
         RELEASE_GROUP("release-group"),
+        /**
+         * The {@code series} resource, i.e. {@code /ws/2/series?query=...}.
+         */
         SERIES("series"),
+        /**
+         * The {@code tag} resource, i.e. {@code /ws/2/tag?query=...}.
+         */
         TAG("tag"),
+        /**
+         * The {@code url} resource, i.e. {@code /ws/2/url?query=...}.
+         */
         URL("url"),
+        /**
+         * The {@code work} resource, i.e. {@code /ws/2/work?query=...}.
+         */
         WORK("work");
 
         SearchResource(final String path) {
@@ -92,58 +137,184 @@ public interface MusicbrainzWs2SearchClient {
         return search(SearchResource.ARTIST, query, paging).getArtistList();
     }
 
+    /**
+     * Searches annotations with the specified query.
+     *
+     * @param query  the search query, in Lucene syntax; must not be {@code null} nor blank.
+     * @param paging the limit and offset; {@code null} for the server's defaults.
+     * @return the list of matching annotations, with the total {@code count} and the {@code offset}.
+     * @throws IOException if an I/O error occurs, or the server responds with an error.
+     * @see #search(SearchResource, String, MusicbrainzWs2Paging)
+     */
     default AnnotationList searchAnnotations(final String query, final MusicbrainzWs2Paging paging) throws IOException {
         return search(SearchResource.ANNOTATION, query, paging).getAnnotationList();
     }
 
+    /**
+     * Searches areas with the specified query.
+     *
+     * @param query  the search query, in Lucene syntax; must not be {@code null} nor blank.
+     * @param paging the limit and offset; {@code null} for the server's defaults.
+     * @return the list of matching areas, with the total {@code count} and the {@code offset}.
+     * @throws IOException if an I/O error occurs, or the server responds with an error.
+     * @see #search(SearchResource, String, MusicbrainzWs2Paging)
+     */
     default AreaList searchAreas(final String query, final MusicbrainzWs2Paging paging) throws IOException {
         return search(SearchResource.AREA, query, paging).getAreaList();
     }
 
+    /**
+     * Searches cdstubs with the specified query.
+     *
+     * @param query  the search query, in Lucene syntax; must not be {@code null} nor blank.
+     * @param paging the limit and offset; {@code null} for the server's defaults.
+     * @return the list of matching cdstubs, with the total {@code count} and the {@code offset}.
+     * @throws IOException if an I/O error occurs, or the server responds with an error.
+     * @see #search(SearchResource, String, MusicbrainzWs2Paging)
+     */
     default CdstubList searchCdstubs(final String query, final MusicbrainzWs2Paging paging) throws IOException {
         return search(SearchResource.CDSTUB, query, paging).getCdstubList();
     }
 
+    /**
+     * Searches events with the specified query.
+     *
+     * @param query  the search query, in Lucene syntax; must not be {@code null} nor blank.
+     * @param paging the limit and offset; {@code null} for the server's defaults.
+     * @return the list of matching events, with the total {@code count} and the {@code offset}.
+     * @throws IOException if an I/O error occurs, or the server responds with an error.
+     * @see #search(SearchResource, String, MusicbrainzWs2Paging)
+     */
     default EventList searchEvents(final String query, final MusicbrainzWs2Paging paging) throws IOException {
         return search(SearchResource.EVENT, query, paging).getEventList();
     }
 
+    /**
+     * Searches instruments with the specified query.
+     *
+     * @param query  the search query, in Lucene syntax; must not be {@code null} nor blank.
+     * @param paging the limit and offset; {@code null} for the server's defaults.
+     * @return the list of matching instruments, with the total {@code count} and the {@code offset}.
+     * @throws IOException if an I/O error occurs, or the server responds with an error.
+     * @see #search(SearchResource, String, MusicbrainzWs2Paging)
+     */
     default InstrumentList searchInstruments(final String query, final MusicbrainzWs2Paging paging) throws IOException {
         return search(SearchResource.INSTRUMENT, query, paging).getInstrumentList();
     }
 
+    /**
+     * Searches labels with the specified query.
+     *
+     * @param query  the search query, in Lucene syntax; must not be {@code null} nor blank.
+     * @param paging the limit and offset; {@code null} for the server's defaults.
+     * @return the list of matching labels, with the total {@code count} and the {@code offset}.
+     * @throws IOException if an I/O error occurs, or the server responds with an error.
+     * @see #search(SearchResource, String, MusicbrainzWs2Paging)
+     */
     default LabelList searchLabels(final String query, final MusicbrainzWs2Paging paging) throws IOException {
         return search(SearchResource.LABEL, query, paging).getLabelList();
     }
 
+    /**
+     * Searches places with the specified query.
+     *
+     * @param query  the search query, in Lucene syntax; must not be {@code null} nor blank.
+     * @param paging the limit and offset; {@code null} for the server's defaults.
+     * @return the list of matching places, with the total {@code count} and the {@code offset}.
+     * @throws IOException if an I/O error occurs, or the server responds with an error.
+     * @see #search(SearchResource, String, MusicbrainzWs2Paging)
+     */
     default PlaceList searchPlaces(final String query, final MusicbrainzWs2Paging paging) throws IOException {
         return search(SearchResource.PLACE, query, paging).getPlaceList();
     }
 
+    /**
+     * Searches recordings with the specified query.
+     *
+     * @param query  the search query, in Lucene syntax; must not be {@code null} nor blank.
+     * @param paging the limit and offset; {@code null} for the server's defaults.
+     * @return the list of matching recordings, with the total {@code count} and the {@code offset}.
+     * @throws IOException if an I/O error occurs, or the server responds with an error.
+     * @see #search(SearchResource, String, MusicbrainzWs2Paging)
+     */
     default RecordingList searchRecordings(final String query, final MusicbrainzWs2Paging paging) throws IOException {
         return search(SearchResource.RECORDING, query, paging).getRecordingList();
     }
 
+    /**
+     * Searches releases with the specified query.
+     *
+     * @param query  the search query, in Lucene syntax; must not be {@code null} nor blank.
+     * @param paging the limit and offset; {@code null} for the server's defaults.
+     * @return the list of matching releases, with the total {@code count} and the {@code offset}.
+     * @throws IOException if an I/O error occurs, or the server responds with an error.
+     * @see #search(SearchResource, String, MusicbrainzWs2Paging)
+     */
     default ReleaseList searchReleases(final String query, final MusicbrainzWs2Paging paging) throws IOException {
         return search(SearchResource.RELEASE, query, paging).getReleaseList();
     }
 
+    /**
+     * Searches release groups with the specified query.
+     *
+     * @param query  the search query, in Lucene syntax; must not be {@code null} nor blank.
+     * @param paging the limit and offset; {@code null} for the server's defaults.
+     * @return the list of matching release groups, with the total {@code count} and the {@code offset}.
+     * @throws IOException if an I/O error occurs, or the server responds with an error.
+     * @see #search(SearchResource, String, MusicbrainzWs2Paging)
+     */
     default ReleaseGroupList searchReleaseGroups(final String query, final MusicbrainzWs2Paging paging) throws IOException {
         return search(SearchResource.RELEASE_GROUP, query, paging).getReleaseGroupList();
     }
 
+    /**
+     * Searches series with the specified query.
+     *
+     * @param query  the search query, in Lucene syntax; must not be {@code null} nor blank.
+     * @param paging the limit and offset; {@code null} for the server's defaults.
+     * @return the list of matching series, with the total {@code count} and the {@code offset}.
+     * @throws IOException if an I/O error occurs, or the server responds with an error.
+     * @see #search(SearchResource, String, MusicbrainzWs2Paging)
+     */
     default SeriesList searchSeries(final String query, final MusicbrainzWs2Paging paging) throws IOException {
         return search(SearchResource.SERIES, query, paging).getSeriesList();
     }
 
+    /**
+     * Searches tags with the specified query.
+     *
+     * @param query  the search query, in Lucene syntax; must not be {@code null} nor blank.
+     * @param paging the limit and offset; {@code null} for the server's defaults.
+     * @return the list of matching tags, with the total {@code count} and the {@code offset}.
+     * @throws IOException if an I/O error occurs, or the server responds with an error.
+     * @see #search(SearchResource, String, MusicbrainzWs2Paging)
+     */
     default TagList searchTags(final String query, final MusicbrainzWs2Paging paging) throws IOException {
         return search(SearchResource.TAG, query, paging).getTagList();
     }
 
+    /**
+     * Searches urls with the specified query.
+     *
+     * @param query  the search query, in Lucene syntax; must not be {@code null} nor blank.
+     * @param paging the limit and offset; {@code null} for the server's defaults.
+     * @return the list of matching urls, with the total {@code count} and the {@code offset}.
+     * @throws IOException if an I/O error occurs, or the server responds with an error.
+     * @see #search(SearchResource, String, MusicbrainzWs2Paging)
+     */
     default UrlList searchUrls(final String query, final MusicbrainzWs2Paging paging) throws IOException {
         return search(SearchResource.URL, query, paging).getUrlList();
     }
 
+    /**
+     * Searches works with the specified query.
+     *
+     * @param query  the search query, in Lucene syntax; must not be {@code null} nor blank.
+     * @param paging the limit and offset; {@code null} for the server's defaults.
+     * @return the list of matching works, with the total {@code count} and the {@code offset}.
+     * @throws IOException if an I/O error occurs, or the server responds with an error.
+     * @see #search(SearchResource, String, MusicbrainzWs2Paging)
+     */
     default WorkList searchWorks(final String query, final MusicbrainzWs2Paging paging) throws IOException {
         return search(SearchResource.WORK, query, paging).getWorkList();
     }

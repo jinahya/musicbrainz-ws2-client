@@ -68,10 +68,26 @@ public interface MusicbrainzWs2ReactiveLookupClient {
         return lookup(resource, mbid, includes, null);
     }
 
+    /**
+     * Looks up the area of the specified MBID.
+     *
+     * @param mbid     the MBID of the area.
+     * @param includes the {@code inc} values; may be {@code null} or empty.
+     * @return a publisher of the area.
+     * @see #lookup(LookupResource, UUID, Collection, MusicbrainzWs2ReleaseFilter)
+     */
     default Publisher<DefAreaElementInner> lookupArea(final UUID mbid, final Collection<MusicbrainzWs2Include> includes) {
         return MusicbrainzWs2Publishers.map(lookup(LookupResource.AREA, mbid, includes), Metadata::getArea);
     }
 
+    /**
+     * Looks up the artist of the specified MBID.
+     *
+     * @param mbid     the MBID of the artist.
+     * @param includes the {@code inc} values; may be {@code null} or empty.
+     * @return a publisher of the artist.
+     * @see #lookup(LookupResource, UUID, Collection, MusicbrainzWs2ReleaseFilter)
+     */
     default Publisher<Artist> lookupArtist(final UUID mbid, final Collection<MusicbrainzWs2Include> includes) {
         return MusicbrainzWs2Publishers.map(lookup(LookupResource.ARTIST, mbid, includes), Metadata::getArtist);
     }
@@ -89,18 +105,50 @@ public interface MusicbrainzWs2ReactiveLookupClient {
         return MusicbrainzWs2Publishers.map(lookup(LookupResource.ARTIST, mbid, includes, filter), Metadata::getArtist);
     }
 
+    /**
+     * Looks up the event of the specified MBID.
+     *
+     * @param mbid     the MBID of the event.
+     * @param includes the {@code inc} values; may be {@code null} or empty.
+     * @return a publisher of the event.
+     * @see #lookup(LookupResource, UUID, Collection, MusicbrainzWs2ReleaseFilter)
+     */
     default Publisher<Event> lookupEvent(final UUID mbid, final Collection<MusicbrainzWs2Include> includes) {
         return MusicbrainzWs2Publishers.map(lookup(LookupResource.EVENT, mbid, includes), Metadata::getEvent);
     }
 
+    /**
+     * Looks up the genre of the specified MBID.
+     *
+     * @param mbid     the MBID of the genre.
+     * @param includes the {@code inc} values; may be {@code null} or empty.
+     * @return a publisher of the genre.
+     * @see #lookup(LookupResource, UUID, Collection, MusicbrainzWs2ReleaseFilter)
+     */
     default Publisher<Genre> lookupGenre(final UUID mbid, final Collection<MusicbrainzWs2Include> includes) {
         return MusicbrainzWs2Publishers.map(lookup(LookupResource.GENRE, mbid, includes), Metadata::getGenre);
     }
 
+    /**
+     * Looks up the instrument of the specified MBID.
+     *
+     * @param mbid     the MBID of the instrument.
+     * @param includes the {@code inc} values; may be {@code null} or empty.
+     * @return a publisher of the instrument.
+     * @see #lookup(LookupResource, UUID, Collection, MusicbrainzWs2ReleaseFilter)
+     */
     default Publisher<Instrument> lookupInstrument(final UUID mbid, final Collection<MusicbrainzWs2Include> includes) {
         return MusicbrainzWs2Publishers.map(lookup(LookupResource.INSTRUMENT, mbid, includes), Metadata::getInstrument);
     }
 
+    /**
+     * Looks up the label of the specified MBID.
+     *
+     * @param mbid     the MBID of the label.
+     * @param includes the {@code inc} values; may be {@code null} or empty.
+     * @return a publisher of the label.
+     * @see #lookup(LookupResource, UUID, Collection, MusicbrainzWs2ReleaseFilter)
+     */
     default Publisher<Label> lookupLabel(final UUID mbid, final Collection<MusicbrainzWs2Include> includes) {
         return MusicbrainzWs2Publishers.map(lookup(LookupResource.LABEL, mbid, includes), Metadata::getLabel);
     }
@@ -118,30 +166,86 @@ public interface MusicbrainzWs2ReactiveLookupClient {
         return MusicbrainzWs2Publishers.map(lookup(LookupResource.LABEL, mbid, includes, filter), Metadata::getLabel);
     }
 
+    /**
+     * Looks up the place of the specified MBID.
+     *
+     * @param mbid     the MBID of the place.
+     * @param includes the {@code inc} values; may be {@code null} or empty.
+     * @return a publisher of the place.
+     * @see #lookup(LookupResource, UUID, Collection, MusicbrainzWs2ReleaseFilter)
+     */
     default Publisher<Place> lookupPlace(final UUID mbid, final Collection<MusicbrainzWs2Include> includes) {
         return MusicbrainzWs2Publishers.map(lookup(LookupResource.PLACE, mbid, includes), Metadata::getPlace);
     }
 
+    /**
+     * Looks up the recording of the specified MBID.
+     *
+     * @param mbid     the MBID of the recording.
+     * @param includes the {@code inc} values; may be {@code null} or empty.
+     * @return a publisher of the recording.
+     * @see #lookup(LookupResource, UUID, Collection, MusicbrainzWs2ReleaseFilter)
+     */
     default Publisher<Recording> lookupRecording(final UUID mbid, final Collection<MusicbrainzWs2Include> includes) {
         return MusicbrainzWs2Publishers.map(lookup(LookupResource.RECORDING, mbid, includes), Metadata::getRecording);
     }
 
+    /**
+     * Looks up the release of the specified MBID.
+     *
+     * @param mbid     the MBID of the release.
+     * @param includes the {@code inc} values; may be {@code null} or empty.
+     * @return a publisher of the release.
+     * @see #lookup(LookupResource, UUID, Collection, MusicbrainzWs2ReleaseFilter)
+     */
     default Publisher<Release> lookupRelease(final UUID mbid, final Collection<MusicbrainzWs2Include> includes) {
         return MusicbrainzWs2Publishers.map(lookup(LookupResource.RELEASE, mbid, includes), Metadata::getRelease);
     }
 
+    /**
+     * Looks up the release group of the specified MBID.
+     *
+     * @param mbid     the MBID of the release group.
+     * @param includes the {@code inc} values; may be {@code null} or empty.
+     * @return a publisher of the release group.
+     * @see #lookup(LookupResource, UUID, Collection, MusicbrainzWs2ReleaseFilter)
+     */
     default Publisher<ReleaseGroup> lookupReleaseGroup(final UUID mbid, final Collection<MusicbrainzWs2Include> includes) {
         return MusicbrainzWs2Publishers.map(lookup(LookupResource.RELEASE_GROUP, mbid, includes), Metadata::getReleaseGroup);
     }
 
+    /**
+     * Looks up the series of the specified MBID.
+     *
+     * @param mbid     the MBID of the series.
+     * @param includes the {@code inc} values; may be {@code null} or empty.
+     * @return a publisher of the series.
+     * @see #lookup(LookupResource, UUID, Collection, MusicbrainzWs2ReleaseFilter)
+     */
     default Publisher<Series> lookupSeries(final UUID mbid, final Collection<MusicbrainzWs2Include> includes) {
         return MusicbrainzWs2Publishers.map(lookup(LookupResource.SERIES, mbid, includes), Metadata::getSeries);
     }
 
+    /**
+     * Looks up the url of the specified MBID.
+     *
+     * @param mbid     the MBID of the url.
+     * @param includes the {@code inc} values; may be {@code null} or empty.
+     * @return a publisher of the url.
+     * @see #lookup(LookupResource, UUID, Collection, MusicbrainzWs2ReleaseFilter)
+     */
     default Publisher<Url> lookupUrl(final UUID mbid, final Collection<MusicbrainzWs2Include> includes) {
         return MusicbrainzWs2Publishers.map(lookup(LookupResource.URL, mbid, includes), Metadata::getUrl);
     }
 
+    /**
+     * Looks up the work of the specified MBID.
+     *
+     * @param mbid     the MBID of the work.
+     * @param includes the {@code inc} values; may be {@code null} or empty.
+     * @return a publisher of the work.
+     * @see #lookup(LookupResource, UUID, Collection, MusicbrainzWs2ReleaseFilter)
+     */
     default Publisher<Work> lookupWork(final UUID mbid, final Collection<MusicbrainzWs2Include> includes) {
         return MusicbrainzWs2Publishers.map(lookup(LookupResource.WORK, mbid, includes), Metadata::getWork);
     }

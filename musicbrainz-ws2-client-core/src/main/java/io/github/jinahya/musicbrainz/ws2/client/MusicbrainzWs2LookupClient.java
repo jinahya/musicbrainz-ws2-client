@@ -42,18 +42,57 @@ public interface MusicbrainzWs2LookupClient {
      */
     enum LookupResource {
 
+        /**
+         * The {@code area} entity, i.e. {@code /ws/2/area/{mbid}}.
+         */
         AREA("area"),
+        /**
+         * The {@code artist} entity, i.e. {@code /ws/2/artist/{mbid}}.
+         */
         ARTIST("artist"),
+        /**
+         * The {@code event} entity, i.e. {@code /ws/2/event/{mbid}}.
+         */
         EVENT("event"),
+        /**
+         * The {@code genre} entity, i.e. {@code /ws/2/genre/{mbid}}.
+         */
         GENRE("genre"),
+        /**
+         * The {@code instrument} entity, i.e. {@code /ws/2/instrument/{mbid}}.
+         */
         INSTRUMENT("instrument"),
+        /**
+         * The {@code label} entity, i.e. {@code /ws/2/label/{mbid}}.
+         */
         LABEL("label"),
+        /**
+         * The {@code place} entity, i.e. {@code /ws/2/place/{mbid}}.
+         */
         PLACE("place"),
+        /**
+         * The {@code recording} entity, i.e. {@code /ws/2/recording/{mbid}}.
+         */
         RECORDING("recording"),
+        /**
+         * The {@code release} entity, i.e. {@code /ws/2/release/{mbid}}.
+         */
         RELEASE("release"),
+        /**
+         * The {@code release-group} entity, i.e. {@code /ws/2/release-group/{mbid}}.
+         */
         RELEASE_GROUP("release-group"),
+        /**
+         * The {@code series} entity, i.e. {@code /ws/2/series/{mbid}}.
+         */
         SERIES("series"),
+        /**
+         * The {@code url} entity, i.e. {@code /ws/2/url/{mbid}}.
+         */
         URL("url"),
+        /**
+         * The {@code work} entity, i.e. {@code /ws/2/work/{mbid}}.
+         */
         WORK("work");
 
         LookupResource(final String path) {
@@ -104,11 +143,29 @@ public interface MusicbrainzWs2LookupClient {
         return lookup(resource, mbid, includes, null);
     }
 
+    /**
+     * Looks up the area of the specified MBID.
+     *
+     * @param mbid     the MBID of the area.
+     * @param includes the {@code inc} values; may be {@code null} or empty.
+     * @return the area.
+     * @throws IOException if an I/O error occurs, or the server responds with an error.
+     * @see #lookup(LookupResource, UUID, Collection, MusicbrainzWs2ReleaseFilter)
+     */
     default DefAreaElementInner lookupArea(final UUID mbid, final Collection<MusicbrainzWs2Include> includes)
             throws IOException {
         return lookup(LookupResource.AREA, mbid, includes).getArea();
     }
 
+    /**
+     * Looks up the artist of the specified MBID.
+     *
+     * @param mbid     the MBID of the artist.
+     * @param includes the {@code inc} values; may be {@code null} or empty.
+     * @return the artist.
+     * @throws IOException if an I/O error occurs, or the server responds with an error.
+     * @see #lookup(LookupResource, UUID, Collection, MusicbrainzWs2ReleaseFilter)
+     */
     default Artist lookupArtist(final UUID mbid, final Collection<MusicbrainzWs2Include> includes)
             throws IOException {
         return lookup(LookupResource.ARTIST, mbid, includes).getArtist();
@@ -129,21 +186,57 @@ public interface MusicbrainzWs2LookupClient {
         return lookup(LookupResource.ARTIST, mbid, includes, filter).getArtist();
     }
 
+    /**
+     * Looks up the event of the specified MBID.
+     *
+     * @param mbid     the MBID of the event.
+     * @param includes the {@code inc} values; may be {@code null} or empty.
+     * @return the event.
+     * @throws IOException if an I/O error occurs, or the server responds with an error.
+     * @see #lookup(LookupResource, UUID, Collection, MusicbrainzWs2ReleaseFilter)
+     */
     default Event lookupEvent(final UUID mbid, final Collection<MusicbrainzWs2Include> includes)
             throws IOException {
         return lookup(LookupResource.EVENT, mbid, includes).getEvent();
     }
 
+    /**
+     * Looks up the genre of the specified MBID.
+     *
+     * @param mbid     the MBID of the genre.
+     * @param includes the {@code inc} values; may be {@code null} or empty.
+     * @return the genre.
+     * @throws IOException if an I/O error occurs, or the server responds with an error.
+     * @see #lookup(LookupResource, UUID, Collection, MusicbrainzWs2ReleaseFilter)
+     */
     default Genre lookupGenre(final UUID mbid, final Collection<MusicbrainzWs2Include> includes)
             throws IOException {
         return lookup(LookupResource.GENRE, mbid, includes).getGenre();
     }
 
+    /**
+     * Looks up the instrument of the specified MBID.
+     *
+     * @param mbid     the MBID of the instrument.
+     * @param includes the {@code inc} values; may be {@code null} or empty.
+     * @return the instrument.
+     * @throws IOException if an I/O error occurs, or the server responds with an error.
+     * @see #lookup(LookupResource, UUID, Collection, MusicbrainzWs2ReleaseFilter)
+     */
     default Instrument lookupInstrument(final UUID mbid, final Collection<MusicbrainzWs2Include> includes)
             throws IOException {
         return lookup(LookupResource.INSTRUMENT, mbid, includes).getInstrument();
     }
 
+    /**
+     * Looks up the label of the specified MBID.
+     *
+     * @param mbid     the MBID of the label.
+     * @param includes the {@code inc} values; may be {@code null} or empty.
+     * @return the label.
+     * @throws IOException if an I/O error occurs, or the server responds with an error.
+     * @see #lookup(LookupResource, UUID, Collection, MusicbrainzWs2ReleaseFilter)
+     */
     default Label lookupLabel(final UUID mbid, final Collection<MusicbrainzWs2Include> includes)
             throws IOException {
         return lookup(LookupResource.LABEL, mbid, includes).getLabel();
@@ -164,36 +257,99 @@ public interface MusicbrainzWs2LookupClient {
         return lookup(LookupResource.LABEL, mbid, includes, filter).getLabel();
     }
 
+    /**
+     * Looks up the place of the specified MBID.
+     *
+     * @param mbid     the MBID of the place.
+     * @param includes the {@code inc} values; may be {@code null} or empty.
+     * @return the place.
+     * @throws IOException if an I/O error occurs, or the server responds with an error.
+     * @see #lookup(LookupResource, UUID, Collection, MusicbrainzWs2ReleaseFilter)
+     */
     default Place lookupPlace(final UUID mbid, final Collection<MusicbrainzWs2Include> includes)
             throws IOException {
         return lookup(LookupResource.PLACE, mbid, includes).getPlace();
     }
 
+    /**
+     * Looks up the recording of the specified MBID.
+     *
+     * @param mbid     the MBID of the recording.
+     * @param includes the {@code inc} values; may be {@code null} or empty.
+     * @return the recording.
+     * @throws IOException if an I/O error occurs, or the server responds with an error.
+     * @see #lookup(LookupResource, UUID, Collection, MusicbrainzWs2ReleaseFilter)
+     */
     default Recording lookupRecording(final UUID mbid, final Collection<MusicbrainzWs2Include> includes)
             throws IOException {
         return lookup(LookupResource.RECORDING, mbid, includes).getRecording();
     }
 
+    /**
+     * Looks up the release of the specified MBID.
+     *
+     * @param mbid     the MBID of the release.
+     * @param includes the {@code inc} values; may be {@code null} or empty.
+     * @return the release.
+     * @throws IOException if an I/O error occurs, or the server responds with an error.
+     * @see #lookup(LookupResource, UUID, Collection, MusicbrainzWs2ReleaseFilter)
+     */
     default Release lookupRelease(final UUID mbid, final Collection<MusicbrainzWs2Include> includes)
             throws IOException {
         return lookup(LookupResource.RELEASE, mbid, includes).getRelease();
     }
 
+    /**
+     * Looks up the release group of the specified MBID.
+     *
+     * @param mbid     the MBID of the release group.
+     * @param includes the {@code inc} values; may be {@code null} or empty.
+     * @return the release group.
+     * @throws IOException if an I/O error occurs, or the server responds with an error.
+     * @see #lookup(LookupResource, UUID, Collection, MusicbrainzWs2ReleaseFilter)
+     */
     default ReleaseGroup lookupReleaseGroup(final UUID mbid, final Collection<MusicbrainzWs2Include> includes)
             throws IOException {
         return lookup(LookupResource.RELEASE_GROUP, mbid, includes).getReleaseGroup();
     }
 
+    /**
+     * Looks up the series of the specified MBID.
+     *
+     * @param mbid     the MBID of the series.
+     * @param includes the {@code inc} values; may be {@code null} or empty.
+     * @return the series.
+     * @throws IOException if an I/O error occurs, or the server responds with an error.
+     * @see #lookup(LookupResource, UUID, Collection, MusicbrainzWs2ReleaseFilter)
+     */
     default Series lookupSeries(final UUID mbid, final Collection<MusicbrainzWs2Include> includes)
             throws IOException {
         return lookup(LookupResource.SERIES, mbid, includes).getSeries();
     }
 
+    /**
+     * Looks up the url of the specified MBID.
+     *
+     * @param mbid     the MBID of the url.
+     * @param includes the {@code inc} values; may be {@code null} or empty.
+     * @return the url.
+     * @throws IOException if an I/O error occurs, or the server responds with an error.
+     * @see #lookup(LookupResource, UUID, Collection, MusicbrainzWs2ReleaseFilter)
+     */
     default Url lookupUrl(final UUID mbid, final Collection<MusicbrainzWs2Include> includes)
             throws IOException {
         return lookup(LookupResource.URL, mbid, includes).getUrl();
     }
 
+    /**
+     * Looks up the work of the specified MBID.
+     *
+     * @param mbid     the MBID of the work.
+     * @param includes the {@code inc} values; may be {@code null} or empty.
+     * @return the work.
+     * @throws IOException if an I/O error occurs, or the server responds with an error.
+     * @see #lookup(LookupResource, UUID, Collection, MusicbrainzWs2ReleaseFilter)
+     */
     default Work lookupWork(final UUID mbid, final Collection<MusicbrainzWs2Include> includes)
             throws IOException {
         return lookup(LookupResource.WORK, mbid, includes).getWork();
