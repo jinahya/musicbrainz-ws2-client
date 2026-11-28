@@ -30,7 +30,7 @@
     <dependencies>
       <dependency>
         <groupId>${project.groupId}</groupId>
-        <artifactId>musicbrainz-ws2-client-mmd2</artifactId>
+        <artifactId>musicbrainz-ws2-client-brainz-mmd2-jaxb</artifactId>
         <version>${project.version}</version>
       </dependency>
       <dependency>
@@ -40,12 +40,12 @@
       </dependency>
       <dependency>
         <groupId>${project.groupId}</groupId>
-        <artifactId>musicbrainz-ws2-client-urlconnection</artifactId>
+        <artifactId>musicbrainz-ws2-client-java-net</artifactId>
         <version>${project.version}</version>
       </dependency>
       <dependency>
         <groupId>${project.groupId}</groupId>
-        <artifactId>musicbrainz-ws2-client-jdk-httpclient</artifactId>
+        <artifactId>musicbrainz-ws2-client-java-net-http</artifactId>
         <version>${project.version}</version>
       </dependency>
       <dependency>

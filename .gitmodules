@@ -1,3 +1,6 @@
 [submodule "mmd-schema"]
 	path = mmd-schema
 	url = https://github.com/metabrainz/mmd-schema.git
+[submodule ".idea/codeStyles"]
+	path = .idea/codeStyles
+	url = git@github.com:onacit/dot-idea-codestyles.git

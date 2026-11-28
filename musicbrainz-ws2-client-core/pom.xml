@@ -15,7 +15,7 @@
   <dependencies>
     <dependency>
       <groupId>${project.groupId}</groupId>
-      <artifactId>musicbrainz-ws2-client-mmd2</artifactId>
+      <artifactId>musicbrainz-ws2-client-brainz-mmd2-jaxb</artifactId>
     </dependency>
     <dependency>
       <groupId>jakarta.xml.bind</groupId>

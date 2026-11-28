@@ -25,10 +25,10 @@ Without it, the build fails early with a message saying so.
 | Module                                      | What                                                                     |
 |---------------------------------------------|--------------------------------------------------------------------------|
 | `musicbrainz-ws2-client-bom`                | Versions of all modules                                                  |
-| `musicbrainz-ws2-client-mmd2`               | `org.musicbrainz.mmd2` JAXB classes, compiled from `mmd-schema/brainz-mmd2-jaxb` |
+| `musicbrainz-ws2-client-brainz-mmd2-jaxb`   | `org.musicbrainz.mmd2` JAXB classes, compiled from `mmd-schema/brainz-mmd2-jaxb` |
 | `musicbrainz-ws2-client-core`               | Transport-agnostic API: requests, rate limiting, User-Agent, errors      |
-| `musicbrainz-ws2-client-urlconnection`      | `java.net.HttpURLConnection`                                             |
-| `musicbrainz-ws2-client-jdk-httpclient`     | `java.net.http.HttpClient`                                               |
+| `musicbrainz-ws2-client-java-net`           | `java.net.URLConnection`                                                 |
+| `musicbrainz-ws2-client-java-net-http`      | `java.net.http.HttpClient`                                               |
 | `musicbrainz-ws2-client-apache-httpclient5` | Apache HttpClient 5                                                      |
 | `musicbrainz-ws2-client-okhttp`             | OkHttp                                                                   |
 | `musicbrainz-ws2-client-jersey`             | Jakarta REST client (Jersey)                                             |
@@ -49,4 +49,4 @@ $ git add mmd-schema
 ## Licenses
 
 * This project: Apache-2.0.
-* `musicbrainz-ws2-client-mmd2`: the schema is CC BY-SA 2.5 and the generated classes are LGPL, as declared upstream.
+* `musicbrainz-ws2-client-brainz-mmd2-jaxb`: the schema is CC BY-SA 2.5 and the generated classes are LGPL, as declared upstream.

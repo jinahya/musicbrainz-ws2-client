@@ -44,10 +44,10 @@
 
   <modules>
     <module>musicbrainz-ws2-client-bom</module>
-    <module>musicbrainz-ws2-client-mmd2</module>
+    <module>musicbrainz-ws2-client-brainz-mmd2-jaxb</module>
     <module>musicbrainz-ws2-client-core</module>
-    <module>musicbrainz-ws2-client-urlconnection</module>
-    <module>musicbrainz-ws2-client-jdk-httpclient</module>
+    <module>musicbrainz-ws2-client-java-net</module>
+    <module>musicbrainz-ws2-client-java-net-http</module>
     <module>musicbrainz-ws2-client-apache-httpclient5</module>
     <module>musicbrainz-ws2-client-okhttp</module>
     <module>musicbrainz-ws2-client-jersey</module>
@@ -73,7 +73,7 @@
     <dependencies>
       <dependency>
         <groupId>${project.groupId}</groupId>
-        <artifactId>musicbrainz-ws2-client-mmd2</artifactId>
+        <artifactId>musicbrainz-ws2-client-brainz-mmd2-jaxb</artifactId>
         <version>${project.version}</version>
       </dependency>
       <dependency>
@@ -168,11 +168,6 @@
           <groupId>org.apache.maven.plugins</groupId>
           <artifactId>maven-jar-plugin</artifactId>
           <version>3.4.2</version>
-        </plugin>
-        <plugin>
-          <groupId>org.codehaus.mojo</groupId>
-          <artifactId>build-helper-maven-plugin</artifactId>
-          <version>3.8.0</version>
         </plugin>
       </plugins>
     </pluginManagement>
