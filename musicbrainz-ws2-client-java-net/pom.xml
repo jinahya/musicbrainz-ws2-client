@@ -17,5 +17,10 @@
       <groupId>${project.groupId}</groupId>
       <artifactId>musicbrainz-ws2-client-core</artifactId>
     </dependency>
+    <dependency>
+      <groupId>${project.groupId}</groupId>
+      <artifactId>musicbrainz-ws2-client-test</artifactId>
+      <scope>test</scope>
+    </dependency>
   </dependencies>
 </project>

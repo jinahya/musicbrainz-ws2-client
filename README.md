@@ -27,6 +27,7 @@ Without it, the build fails early with a message saying so.
 | `musicbrainz-ws2-client-bom`                | Versions of all modules                                                  |
 | `musicbrainz-ws2-client-brainz-mmd2-jaxb`   | `org.musicbrainz.mmd2` JAXB classes, compiled from `mmd-schema/brainz-mmd2-jaxb` |
 | `musicbrainz-ws2-client-core`               | Transport-agnostic API: requests, rate limiting, User-Agent, errors      |
+| `musicbrainz-ws2-client-test`               | Test kit: contract tests each transport extends                          |
 | `musicbrainz-ws2-client-java-net`           | `java.net.URLConnection`                                                 |
 | `musicbrainz-ws2-client-java-net-http`      | `java.net.http.HttpClient`                                               |
 | `musicbrainz-ws2-client-apache-httpclient5` | Apache HttpClient 5                                                      |

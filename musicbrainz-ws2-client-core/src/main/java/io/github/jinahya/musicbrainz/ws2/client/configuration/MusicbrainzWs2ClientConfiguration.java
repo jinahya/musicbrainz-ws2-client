@@ -26,6 +26,16 @@ public interface MusicbrainzWs2ClientConfiguration {
      */
     Duration DEFAULT_REQUEST_INTERVAL = Duration.ofSeconds(1L);
 
+    /**
+     * The default maximum number of retries of a request refused with {@code 503}, which is {@value}.
+     */
+    int DEFAULT_MAX_RETRIES = 3;
+
+    /**
+     * The default delay before the first retry; doubled for each subsequent retry.
+     */
+    Duration DEFAULT_RETRY_BACKOFF = Duration.ofSeconds(1L);
+
     // -----------------------------------------------------------------------------------------------------------------
 
     /**
@@ -71,6 +81,27 @@ public interface MusicbrainzWs2ClientConfiguration {
         return getApplicationName() + '/' + getApplicationVersion() + " ( " + getApplicationContact() + " )";
     }
 
+    /**
+     * Returns the value of the {@code client} parameter of submissions. The default implementation formats
+     * {@link #getApplicationName() name} and {@link #getApplicationVersion() version} as {@code name-version}, the
+     * form MusicBrainz asks for.
+     *
+     * @return the {@code client} value; never {@code null} nor blank.
+     */
+    default String getSubmissionClient() {
+        return getApplicationName() + '-' + getApplicationVersion();
+    }
+
+    /**
+     * Returns the authentication of an editor, needed for submissions, private collections, and {@code user-*}
+     * includes. The default implementation returns {@code null}.
+     *
+     * @return the authentication; {@code null} for none.
+     */
+    default MusicbrainzWs2Authentication getAuthentication() {
+        return null;
+    }
+
     // -----------------------------------------------------------------------------------------------------------------
 
     /**
@@ -81,6 +112,27 @@ public interface MusicbrainzWs2ClientConfiguration {
      */
     default Duration getRequestInterval() {
         return DEFAULT_REQUEST_INTERVAL;
+    }
+
+    /**
+     * Returns the maximum number of retries of a request the server refuses with {@code 503}, which MusicBrainz does
+     * when it is busy or throttling. The default implementation returns {@value #DEFAULT_MAX_RETRIES}.
+     *
+     * @return the maximum number of retries; {@code 0} for no retries; never negative.
+     */
+    default int getMaxRetries() {
+        return DEFAULT_MAX_RETRIES;
+    }
+
+    /**
+     * Returns the delay before the first retry; each subsequent retry waits twice as long as the previous one. The
+     * {@link #getRequestInterval() request interval} applies to retries as well. The default implementation returns
+     * {@link #DEFAULT_RETRY_BACKOFF}.
+     *
+     * @return the delay before the first retry; never {@code null} nor negative.
+     */
+    default Duration getRetryBackoff() {
+        return DEFAULT_RETRY_BACKOFF;
     }
 
     // -----------------------------------------------------------------------------------------------------------------
